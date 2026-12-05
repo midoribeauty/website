@@ -64,10 +64,3 @@ export const reviews: ReviewItem[] = [
 		quote: '😊',
 	},
 ];
-
-export const reviewAggregate = {
-	total: 17,
-	average: '5.0',
-	averageFi: '5,0',
-	profileUrl: 'https://timma.fi/yritys/midori-beauty',
-};
