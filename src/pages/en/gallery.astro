@@ -4,11 +4,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { seo } from '../../content/seo';
-import { galleryRuntimeConfig } from '../../content/gallery';
+import { galleryConfig, galleryImages, galleryRuntimeConfig, galleryThumbUrl } from '../../content/gallery';
 
 const revealSelector = '.gallery-carousel,.gallery-browse .section-head,.gallery-thumb-grid,.cta-box';
 const meta = seo.en.gallery;
-const galleryConfig = galleryRuntimeConfig('en');
+const galleryRuntime = galleryRuntimeConfig('en');
+const carouselImages = galleryImages.slice(0, galleryConfig.initialCarouselCount);
+const totalPhotos = galleryImages.length;
 ---
 
 <BaseLayout
@@ -23,13 +25,17 @@ const galleryConfig = galleryRuntimeConfig('en');
   <Navbar lang="en" current="gallery" />
   <main>
     <section class="page-header" id="gallery-top"><div class="container"><div class="label">Gallery</div><h1 class="section-title serif">Results, details, and quiet studio moments.</h1><p class="lead">A visual mood board for Midori Beauty — soft finishes, clean details, and the calm feeling of time reserved just for you.</p></div></section>
-    <section class="gallery-full" id="gallery-grid"><div class="container"><div class="gallery-carousel"><button class="gallery-nav prev" type="button" aria-label="Previous">‹</button><div class="gallery-slider-track" id="galleryTrack" aria-live="polite"></div><button class="gallery-nav next" type="button" aria-label="Next">›</button></div></div></section>
-    <section class="gallery-browse" id="gallery-browse"><div class="container"><div class="section-head"><div><div class="label">Browse all</div><h2 class="section-title serif">See the full gallery at a glance.</h2><p class="lead">Showing 20 photos at a time. Tap any image to open it larger.</p></div></div><div class="gallery-thumb-grid" id="galleryThumbGrid" aria-live="polite"></div><div class="gallery-pagination" id="galleryPagination" aria-label="Gallery pagination"><button class="gallery-page-btn" id="galleryPrevPage" type="button" aria-label="Previous page">‹</button><span class="gallery-page-status" id="galleryPageStatus">Page 1</span><button class="gallery-page-btn" id="galleryNextPage" type="button" aria-label="Next page">›</button></div></div></section>
+    <section class="gallery-full" id="gallery-grid"><div class="container"><div class="gallery-carousel"><button class="gallery-nav prev" type="button" aria-label="Previous" hidden>‹</button><div class="gallery-slider-track" id="galleryTrack" aria-live="polite">{carouselImages.length === 0 ? <p class="lead">{galleryRuntime.text.empty}</p> : carouselImages.map((image, index) => (
+      <figure class="gallery-slide" data-index={index} tabindex="0" role="button" aria-label={`${galleryRuntime.text.openImage} ${index + 1}: ${image.caption.en}`}><img src={`${galleryConfig.basePath}${image.file}`} alt={image.alt.en} decoding="async" loading={index === 0 ? 'eager' : 'lazy'} /><figcaption>{image.caption.en}</figcaption></figure>
+    ))}</div><button class="gallery-nav next" type="button" aria-label="Next" hidden>›</button></div></div></section>
+    <section class="gallery-browse" id="gallery-browse"><div class="container"><div class="section-head"><div><div class="label">Browse all</div><h2 class="section-title serif">See the full gallery at a glance.</h2><p class="lead">Tap any image to open it larger.</p></div></div><div class="gallery-thumb-grid" id="galleryThumbGrid" aria-live="polite">{galleryImages.map((image, index) => (
+      <button class="gallery-thumb" type="button" data-index={index} data-medium={`${galleryConfig.basePath}${image.file}`} data-alt={image.alt.en} data-caption={image.caption.en} aria-label={`${galleryRuntime.text.openImage} ${index + 1}: ${image.caption.en}`}><img src={galleryThumbUrl(image)} alt="" loading="lazy" decoding="async" /></button>
+    ))}</div><div class="gallery-pagination" id="galleryPagination" aria-label="Gallery pagination"><button class="gallery-page-btn" id="galleryPrevPage" type="button" aria-label="Previous page" hidden>‹</button><span class="gallery-page-status" id="galleryPageStatus">{totalPhotos} {galleryRuntime.text.photos}</span><button class="gallery-page-btn" id="galleryNextPage" type="button" aria-label="Next page" hidden>›</button></div></div></section>
     <section class="cta" id="gallery-cta"><div class="container"><div class="cta-box"><div><h2 class="serif">Like what you see?</h2><p>Book your private appointment and experience it in person.</p></div><div class="actions"><a class="btn primary" href="../booking/">Book now</a><a class="btn ghost" href="../services/">View services</a></div></div></div></section>
   </main>
-  <script is:inline define:vars={{ galleryConfig }}>
-    window.MidoriGallery = galleryConfig;
+  <script is:inline define:vars={{ galleryRuntime }}>
+    window.MidoriGallery = galleryRuntime;
   </script>
-  <div class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Close">✕</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button><div class="lightbox-img" id="lightboxImg"></div><button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button></div>
+  <div class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Close">✕</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button><figure class="lightbox-figure"><img class="lightbox-img" id="lightboxImg" alt="" /><figcaption class="lightbox-caption" id="lightboxCaption"></figcaption></figure><button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button></div>
   <Footer lang="en" />
 </BaseLayout>
