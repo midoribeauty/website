@@ -284,18 +284,19 @@ section{padding:88px 0}
 .review-aggregate{margin:14px 0 0}
 .review-aggregate a{display:inline-flex;align-items:center;gap:8px;color:var(--ivory);font-weight:650;text-decoration:none;border-bottom:1px solid rgba(242,234,211,.35);padding-bottom:2px}
 .review-aggregate a:hover{border-bottom-color:var(--ivory)}
-.review-slider{margin-top:34px}
+.review-slider{position:relative;margin-top:34px}
 .review-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
 .review-track::-webkit-scrollbar{display:none}
-.review-track .review{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;margin:0}
+.review-track .review{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
+.review-track .review small{margin-top:auto}
 .stars{display:flex;gap:3px;color:var(--terra);margin-bottom:12px}
 .stars svg{display:block}
-.review-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
-.review-page-btn{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(242,234,211,.3);background:rgba(251,248,240,.94);color:var(--forest);font-weight:700;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease}
-.review-page-btn:hover:not(:disabled){background:var(--ivory);color:var(--forest);border-color:var(--ivory);transform:scale(1.06)}
-.review-page-btn:disabled{opacity:.42;cursor:not-allowed}
-.review-page-status{min-width:96px;text-align:center;color:rgba(242,234,211,.72);font-size:.92rem;font-weight:650}
-.review-page-btn[hidden]{display:none}
+.review-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,234,211,.28);background:rgba(38,51,34,.38);color:var(--ivory);font-size:1.35rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s ease,background .2s ease}
+.review-nav:hover:not(:disabled){opacity:1;background:rgba(38,51,34,.62)}
+.review-nav:disabled{opacity:.18;cursor:not-allowed}
+.review-nav.prev{left:-6px}
+.review-nav.next{right:-6px}
+.review-nav[hidden]{display:none}
 .review{border:1px solid rgba(242,234,211,.22);background:rgba(38,51,34,.46);backdrop-filter:blur(10px);border-radius:24px;padding:26px}
 .review p{margin:0 0 18px;color:rgba(242,234,211,.84);font-style:italic}
 .review small{color:rgba(242,234,211,.72)}
