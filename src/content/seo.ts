@@ -23,12 +23,12 @@ export const seo = {
 		},
 		about: {
 			title: 'Esittely · Midori Beauty | Yksityinen ripsi-, kynsi- ja jalkahoitostudio',
-			description: 'Midori Beauty on yksityinen ripsien, kynsien ja jalkojenhoidon kotistudio Tikkurilassa, Vantaalla — rauhallinen, henkilökohtainen ja rakennettu yksi asiakas kerrallaan.',
+			description: 'Midori Beauty on yksityinen ripsien, kynsien ja jalkojenhoidon kotistudio Tikkurilassa, Vantaalla - rauhallinen, henkilökohtainen ja rakennettu yksi asiakas kerrallaan.',
 			path: '/fi/about/',
 		},
 		services: {
 			title: 'Palvelut · Midori Beauty | Ripset, kynnet ja jalkojenhoito Tikkurilassa',
-			description: 'Tutustu Midori Beautyn ripsi-, kynsi- ja jalkojenhoitopalveluihin — yksityinen, rauhallinen kotistudio Tikkurilassa, Vantaalla. Hinnat ja vapaat ajat löytyvät Hinnat-sivulta.',
+			description: 'Tutustu Midori Beautyn ripsi-, kynsi- ja jalkojenhoitopalveluihin - yksityinen, rauhallinen kotistudio Tikkurilassa, Vantaalla. Hinnat ja vapaat ajat löytyvät Hinnat-sivulta.',
 			path: '/fi/services/',
 		},
 		prices: {
@@ -60,12 +60,12 @@ export const seo = {
 		},
 		about: {
 			title: 'About · Midori Beauty | Private lash, nail &amp; foot care home studio',
-			description: 'Midori Beauty is a private lash, nail and foot care home studio in Tikkurila, Vantaa — calm, personal, and built around one client at a time.',
+			description: 'Midori Beauty is a private lash, nail and foot care home studio in Tikkurila, Vantaa - calm, personal, and built around one client at a time.',
 			path: '/en/about/',
 		},
 		services: {
 			title: 'Services · Midori Beauty | Lash, nail &amp; foot care in Tikkurila',
-			description: 'Explore lash, nail and foot care services at Midori Beauty — a private, calm home studio in Tikkurila, Vantaa. Pricing and available times are on the Prices page.',
+			description: 'Explore lash, nail and foot care services at Midori Beauty - a private, calm home studio in Tikkurila, Vantaa. Pricing and available times are on the Prices page.',
 			path: '/en/services/',
 		},
 		prices: {

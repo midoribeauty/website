@@ -1,4 +1,4 @@
-// Real client reviews — Midori Beauty
+// Real client reviews - Midori Beauty
 // Source: the studio's Timma profile (https://timma.fi/yritys/midori-beauty/ratings),
 // read 2026-12-05: 17 reviews, average 5.0; 9 with a written comment, all 5 stars.
 // The 9 commented reviews are listed here, in the language the client wrote them.

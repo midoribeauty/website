@@ -1,5 +1,5 @@
 ---
-// Approved Finnish Gallery page port from Notion: FI — Gallery Page — index.html
+// Approved Finnish Gallery page port from Notion: FI - Gallery Page - index.html
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -24,7 +24,7 @@ const totalPhotos = galleryImages.length;
 >
   <Navbar lang="fi" current="gallery" />
   <main>
-    <section class="page-header" id="gallery-top"><div class="container"><div class="label">Galleria</div><h1 class="section-title serif">Lopputuloksia, yksityiskohtia ja rauhallisia studiohetkiä.</h1><p class="lead">Visuaalinen moodboard Midori Beautylle — pehmeitä viimeistelyjä, siistejä yksityiskohtia ja rauhallinen hetki, joka on varattu vain sinulle.</p></div></section>
+    <section class="page-header" id="gallery-top"><div class="container"><div class="label">Galleria</div><h1 class="section-title serif">Lopputuloksia, yksityiskohtia ja rauhallisia studiohetkiä.</h1><p class="lead">Visuaalinen moodboard Midori Beautylle - pehmeitä viimeistelyjä, siistejä yksityiskohtia ja rauhallinen hetki, joka on varattu vain sinulle.</p></div></section>
     <section class="gallery-full" id="gallery-grid"><div class="container"><div class="gallery-carousel"><button class="gallery-nav prev" type="button" aria-label="Edellinen" hidden>‹</button><div class="gallery-slider-track" id="galleryTrack" aria-live="polite">{carouselImages.length === 0 ? <p class="lead">{galleryRuntime.text.empty}</p> : carouselImages.map((image, index) => (
       <figure class="gallery-slide" data-index={index} tabindex="0" role="button" aria-label={`${galleryRuntime.text.openImage} ${index + 1}: ${image.caption.fi}`}><img src={`${galleryConfig.basePath}${image.file}`} alt={image.alt.fi} decoding="async" loading={index === 0 ? 'eager' : 'lazy'} /><figcaption>{image.caption.fi}</figcaption></figure>
     ))}</div><button class="gallery-nav next" type="button" aria-label="Seuraava" hidden>›</button></div></div></section>
