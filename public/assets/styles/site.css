@@ -623,3 +623,9 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 	.page-header{padding:96px 0 56px}
 	.botanical{display:none}
 }
+
+/* Intro video (home): narrow vertical frame, true 9:16, centred */
+.video{text-align:center}
+.video .lead{max-width:560px;margin-left:auto;margin-right:auto}
+.video-frame{max-width:360px;margin:28px auto 0}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:26px;box-shadow:var(--shadow);background:var(--deep)}
