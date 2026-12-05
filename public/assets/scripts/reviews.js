@@ -1,4 +1,4 @@
-// Reviews slider — Midori Beauty
+// Reviews slider - Midori Beauty
 // The reviews are server-rendered (Astro) from src/content/reviews.ts.
 // This script only enhances them: the two side arrows page through
 // three cards at a time, and disable at each end.

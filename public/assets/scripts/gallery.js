@@ -1,4 +1,4 @@
-// Gallery interactions — Midori Beauty
+// Gallery interactions - Midori Beauty
 // The gallery is server-rendered (Astro) from src/content/gallery.ts.
 // This script only enhances it: lightbox, carousel scrolling, pagination.
 // With JS off, every photo is already visible and the carousel scrolls natively.

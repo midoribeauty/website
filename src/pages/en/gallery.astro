@@ -1,5 +1,5 @@
 ---
-// Approved English Gallery page port from Notion: EN — Gallery Page — index.html
+// Approved English Gallery page port from Notion: EN - Gallery Page - index.html
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -24,7 +24,7 @@ const totalPhotos = galleryImages.length;
 >
   <Navbar lang="en" current="gallery" />
   <main>
-    <section class="page-header" id="gallery-top"><div class="container"><div class="label">Gallery</div><h1 class="section-title serif">Results, details, and quiet studio moments.</h1><p class="lead">A visual mood board for Midori Beauty — soft finishes, clean details, and the calm feeling of time reserved just for you.</p></div></section>
+    <section class="page-header" id="gallery-top"><div class="container"><div class="label">Gallery</div><h1 class="section-title serif">Results, details, and quiet studio moments.</h1><p class="lead">A visual mood board for Midori Beauty - soft finishes, clean details, and the calm feeling of time reserved just for you.</p></div></section>
     <section class="gallery-full" id="gallery-grid"><div class="container"><div class="gallery-carousel"><button class="gallery-nav prev" type="button" aria-label="Previous" hidden>‹</button><div class="gallery-slider-track" id="galleryTrack" aria-live="polite">{carouselImages.length === 0 ? <p class="lead">{galleryRuntime.text.empty}</p> : carouselImages.map((image, index) => (
       <figure class="gallery-slide" data-index={index} tabindex="0" role="button" aria-label={`${galleryRuntime.text.openImage} ${index + 1}: ${image.caption.en}`}><img src={`${galleryConfig.basePath}${image.file}`} alt={image.alt.en} decoding="async" loading={index === 0 ? 'eager' : 'lazy'} /><figcaption>{image.caption.en}</figcaption></figure>
     ))}</div><button class="gallery-nav next" type="button" aria-label="Next" hidden>›</button></div></div></section>

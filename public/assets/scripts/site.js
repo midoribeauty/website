@@ -1,4 +1,4 @@
-// Shared site interactions — Midori Beauty
+// Shared site interactions - Midori Beauty
 // Extracted during Refactor Phase 3: Shared Scripts & Head.
 // Handles behavior shared by normal site pages: footer year, mobile menu,
 // back-to-top button, and scroll reveal animation.
