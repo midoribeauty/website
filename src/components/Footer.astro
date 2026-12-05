@@ -26,6 +26,7 @@ const labels = {
 		visitTitle: 'Sijainti & ajanvaraus',
 		book: 'Varaa Timmassa',
 		socialTitle: 'Some',
+		tagline: 'Yksityinen. Ei kiirettä. Ei ruuhkaista salonkia. Vain huolellista työtä.',
 	},
 	en: {
 		pagesTitle: 'Pages',
@@ -38,6 +39,7 @@ const labels = {
 		visitTitle: 'Visit & book',
 		book: 'Book on Timma',
 		socialTitle: 'Social',
+		tagline: 'Private. No rush. No crowded salon. Just careful work.',
 	},
 } as const;
 
@@ -49,7 +51,7 @@ const t = labels[lang];
 		<div class="footer-brand">
 			<img class="footer-logo" src={site.assets.logoWordmark} alt={`${site.name} logo`} />
 			<div class="footer-service-line">{site.serviceLine}</div>
-			<p><em>{site.footerTagline}</em></p>
+			<p><em>{t.tagline}</em></p>
 		</div>
 		<div class="footer-col">
 			<h4>{t.pagesTitle}</h4>

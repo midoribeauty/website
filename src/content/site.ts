@@ -3,7 +3,6 @@ export const site = {
 	domain: 'https://midoribeauty.fi',
 	displayDomain: 'www.midoribeauty.fi',
 	serviceLine: 'Lashes, Nails & Foot Care',
-	footerTagline: 'Private. No rush. No crowded salon. Just careful work.',
 	address: {
 		street: 'Neilikkatie 4C 43',
 		postalCode: '01300',
