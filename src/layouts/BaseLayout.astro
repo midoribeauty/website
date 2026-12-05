@@ -10,6 +10,7 @@ export interface Props {
   bodyClass?: string;
   revealSelector?: string;
   includeGalleryScript?: boolean;
+  includeReviewsScript?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   bodyClass = '',
   revealSelector,
   includeGalleryScript = false,
+  includeReviewsScript = false,
 } = Astro.props;
 ---
 
@@ -40,5 +42,6 @@ const {
   <button class="back-to-top" type="button" aria-label={lang === 'fi' ? 'Takaisin alkuun' : 'Back to top'}>↑</button>
   <script src="/assets/scripts/site.js" defer></script>
   {includeGalleryScript && <script src="/assets/scripts/gallery.js" defer></script>}
+  {includeReviewsScript && <script src="/assets/scripts/reviews.js" defer></script>}
 </body>
 </html>
