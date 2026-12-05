@@ -42,7 +42,8 @@
     window.addEventListener('scroll', () => {
       topButton.classList.toggle('is-visible', window.scrollY > 700);
     });
-    topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
   }
 
   const revealSelector = document.body?.dataset?.revealSelector;

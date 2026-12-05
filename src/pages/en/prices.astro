@@ -5,7 +5,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { seo } from '../../content/seo';
 
-const revealSelector = '.price-section .label,.price-section .section-title,.price-section .lead,.price-highlight,.price-card,.price-callout,.cta-box';
+const revealSelector = '.price-highlight,.price-card,.price-callout,.cta-box';
 const meta = seo.en.prices;
 ---
 
@@ -32,6 +32,6 @@ const meta = seo.en.prices;
   </main>
   <Footer lang="en" />
   <style>
-    .price-row strong{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:flex-end}.price-row strong s{color:var(--muted);font-weight:650;text-decoration-thickness:1.5px;text-decoration-color:rgba(111,99,87,.68)}.price-row strong em{color:#b85b4d;font-style:normal;font-weight:750;white-space:nowrap}
+    .price-row strong{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:nowrap;justify-content:flex-end}.price-row strong s{color:var(--muted);font-weight:650;text-decoration-thickness:1.5px;text-decoration-color:rgba(111,99,87,.68)}.price-row strong em{color:#b85b4d;font-style:normal;font-weight:750;white-space:nowrap}
   </style>
 </BaseLayout>
