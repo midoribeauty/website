@@ -1,16 +1,19 @@
 // Real client reviews - Midori Beauty
 // Source: the studio's Timma profile (https://timma.fi/yritys/midori-beauty/ratings),
-// read 2026-12-06: 18 reviews, average 5.0; 10 with a written comment shown on the
+// read 2026-12-06: 18 reviews, average 5.0; 11 with a written comment shown on the
 // profile page, all 5 stars. The emoji-only comment (Anna V, Hybrid lash refill,
-// quote "😊") was removed at the studio's request on 2026-12-06, so nine reviews
-// are published here.
+// quote "😊") was removed at the studio's request on 2026-12-06. The short Tarja K
+// comment (Wet look refill, Timma "kaksi päivää sitten", about 04/12) was added the
+// same day at position 4, after Müjde B, also at the studio's request, so the same
+// client does not appear twice in a row; ten reviews are published here.
 // Each review is stored in both languages: the EN page shows the English text,
 // the FI page the Finnish text. Where the client wrote in the other language, the
 // text is a faithful translation (emojis kept). Service names use the site's own
 // EN/FI price-list names. One light typo fix at the studio's request in Analina S's
 // English quote ("ackrylic" -> "acrylic", "shes" -> "she's", lowercase "i" -> "I");
 // the wording and run-on sentences are otherwise untouched.
-// Order: newest review first, then most detailed first.
+// Order: newest review first, then most detailed first, except the short Tarja K
+// comment, which sits after Müjde B by the studio's choice (see above).
 
 export interface ReviewItem {
 	name: string;
@@ -41,6 +44,14 @@ export const reviews: ReviewItem[] = [
 		quote: {
 			en: "I'm really happy with the result! ❤️ Everything went perfectly, the service was friendly and the work truly beautiful. A lovely experience from start to finish. I'll definitely be back! 🌸",
 			fi: 'Olen todella tyytyväinen lopputulokseen! ❤️ Kaikki sujui erinomaisesti, palvelu oli ystävällistä ja työn jälki todella kaunista. Ihana kokemus alusta loppuun. Tulen ehdottomasti uudelleen! 🌸',
+		},
+	},
+	{
+		name: 'Tarja K',
+		service: { en: 'Wet look lash refill', fi: 'Wet look -ripsienpidennysten huolto' },
+		quote: {
+			en: 'A lovely home studio, and I got gorgeous lashes again❤️',
+			fi: 'Ihana kotistudio ja sain taas upeat ripset❤️',
 		},
 	},
 	{
