@@ -49,7 +49,16 @@ const {
       id="soundtrackLabel"
       role="button"
       tabindex="0"
-      aria-label={lang === 'fi' ? 'Seuraava kappale' : 'Next track'}>♪</span
+      aria-label={lang === 'fi' ? 'Seuraava kappale' : 'Next track'}><span
+        class="soundtrack-label-text"
+        id="soundtrackLabelText">♪</span
+      ></span
+    >
+    <button
+      class="soundtrack-toggle"
+      id="soundtrackToggle"
+      type="button"
+      aria-label={lang === 'fi' ? 'Pienennä soitin' : 'Collapse player'}>›</button
     >
     <button
       class="soundtrack-btn"
@@ -67,6 +76,8 @@ const {
         play: lang === 'fi' ? 'Soita musiikkia' : 'Play music',
         pause: lang === 'fi' ? 'Keskeytä musiikki' : 'Pause music',
         next: lang === 'fi' ? 'Seuraava kappale' : 'Next track',
+        collapse: lang === 'fi' ? 'Pienennä soitin' : 'Collapse player',
+        expand: lang === 'fi' ? 'Laajenna soitin' : 'Expand player',
       },
     }}
   >

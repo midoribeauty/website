@@ -3,7 +3,10 @@
 // Seven tracks, played in random order: the list is shuffled, played
 // through once, then shuffled again, so no track repeats until all
 // seven have played. Tap the note to play/pause; tap the track title
-// to skip to the next track. The player survives client-side
+// to skip to the next track. The title scrolls as a gentle marquee
+// when it is too long for the pill, so the whole title can be read,
+// and the pill can be collapsed to just the note button (the small
+// chevron beside it expands it again). The player survives client-side
 // navigations (Astro View Transitions + transition:persist), so music
 // keeps playing until the visitor pauses it or plays the intro video.
 // On browsers without View Transitions support, the track + position
@@ -21,8 +24,10 @@
   const box = document.getElementById('soundtrack');
   const btn = document.getElementById('soundtrackBtn');
   const label = document.getElementById('soundtrackLabel');
+  const labelText = document.getElementById('soundtrackLabelText');
+  const toggle = document.getElementById('soundtrackToggle');
   const audio = document.getElementById('soundtrackAudio');
-  if (!box || !btn || !label || !audio || !tracks.length) return;
+  if (!box || !btn || !label || !labelText || !toggle || !audio || !tracks.length) return;
 
   const STORE_KEY = 'midori-soundtrack-v1';
 
@@ -40,6 +45,7 @@
   let ready = false;
   let failed = 0;
   let wantPlaying = false;
+  let collapsed = false;
   let restore = null;
   try {
     restore = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
@@ -59,25 +65,60 @@
     try {
       sessionStorage.setItem(
         STORE_KEY,
-        JSON.stringify({ order, pos, time: audio.currentTime || 0, playing: !!playing }),
+        JSON.stringify({
+          order,
+          pos,
+          time: audio.currentTime || 0,
+          playing: !!playing,
+          collapsed,
+        }),
       );
     } catch (e) {
       /* storage unavailable - playback still works */
     }
   }
 
+  function updateMarquee() {
+    label.classList.remove('is-marquee');
+    if (!ready || box.hidden || collapsed || audio.paused) return;
+    // The label's side padding is 13px each side; the text may use the rest.
+    const available = label.clientWidth - 26;
+    const overflow = labelText.scrollWidth - available;
+    if (overflow > 4) {
+      label.style.setProperty('--marquee-distance', -(overflow + 4) + 'px');
+      labelText.style.animationDuration = (3 + (overflow + 4) / 45).toFixed(2) + 's';
+      label.classList.add('is-marquee');
+    }
+  }
+
   function updateLabel() {
     const track = currentTrack();
     const title = (track && track.title) || '';
-    label.textContent = '♪ ' + title;
+    labelText.textContent = '♪ ' + title;
     label.setAttribute('aria-label', (ui.next || 'Next track') + ': ' + title);
     label.title = ui.next || 'Next track';
+    updateMarquee();
   }
 
   function setPlayingUI(playing) {
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', playing ? ui.pause || 'Pause music' : ui.play || 'Play music');
     label.classList.toggle('is-visible', playing);
+    toggle.classList.toggle('is-visible', playing);
+    updateMarquee();
+  }
+
+  function setCollapsed(value) {
+    collapsed = !!value;
+    box.classList.toggle('is-collapsed', collapsed);
+    toggle.textContent = collapsed ? '‹' : '›';
+    toggle.setAttribute(
+      'aria-label',
+      collapsed ? ui.expand || 'Expand player' : ui.collapse || 'Collapse player',
+    );
+    if (collapsed) label.classList.remove('is-marquee');
+    else updateMarquee();
+    saveState(!audio.paused);
   }
 
   function pauseVideos() {
@@ -124,6 +165,7 @@
         if (restore.playing) playAudio();
         restore = null;
       }
+      updateMarquee();
     }
   });
 
@@ -165,10 +207,18 @@
 
   window.addEventListener('pagehide', () => saveState(!audio.paused));
 
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateMarquee, 200);
+  });
+
   btn.addEventListener('click', () => {
     if (audio.paused) playAudio();
     else audio.pause();
   });
+
+  toggle.addEventListener('click', () => setCollapsed(!collapsed));
 
   function skip() {
     advance(wantPlaying);
@@ -191,5 +241,6 @@
     true,
   );
 
+  if (restore && typeof restore.collapsed === 'boolean') setCollapsed(restore.collapsed);
   loadCurrent();
 })();
