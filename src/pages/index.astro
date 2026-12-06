@@ -1,4 +1,7 @@
 ---
+import { ViewTransitions } from 'astro:transitions';
+import { soundtrack } from '../content/soundtrack';
+
 // Launch gateway root route for production main.
 ---
 
@@ -10,6 +13,7 @@
   <title>Midori Beauty · A Private Home Studio</title>
   <meta name="description" content="Midori Beauty is a private lash, nail and foot care home studio in Tikkurila, Vantaa." />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <ViewTransitions />
   <style>
     :root{
       --forest:#364731; --deep:#263322; --ivory:#F2EAD3; --sage:#909580;
@@ -50,9 +54,30 @@
     footer a{transition:color .2s ease,transform .2s ease;display:inline-block} footer a:hover{color:var(--ivory);transform:translateY(-1px)}
     @keyframes enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(-18px) scale(1)}}
     @keyframes breathe{0%,100%{transform:scale(.98);opacity:.8}50%{transform:scale(1.04);opacity:1}}
-    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.orb{animation:none}.wrap{animation:none}}
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.orb{animation:none}.wrap{animation:none}.soundtrack-label,.soundtrack-toggle{transition:none}.soundtrack-label.is-marquee .soundtrack-label-text{animation:none}.soundtrack-label{max-width:none}}
     @media (max-width:520px){.page{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100svh;padding:54px 22px calc(122px + env(safe-area-inset-bottom));overflow:hidden}.wrap{animation:none;transform:translateY(-24px);align-self:center}.icon{width:clamp(104px,28vw,132px);height:clamp(104px,28vw,132px);margin-bottom:12px}.location{margin-bottom:18px}h1{font-size:clamp(2.72rem,13.4vw,3.42rem);letter-spacing:-.045em}.actions{width:100%;gap:10px;margin-top:28px}.btn{width:min(100%,286px);min-height:56px}.subtitle{font-size:.76rem;letter-spacing:.15em;margin-top:18px;line-height:1.45}.subtitle em{font-size:.86rem;letter-spacing:.01em}.quick-links{margin-top:18px}footer{position:absolute;bottom:0;padding:0 20px calc(24px + env(safe-area-inset-bottom));color:rgba(242,234,211,.68)}.leaf{display:none}}
     @media (orientation:landscape) and (max-height:620px){.page{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 22px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}.wrap{transform:none}.icon{width:86px;height:86px;margin-bottom:8px}h1{font-size:clamp(2rem,7vw,3rem)}.subtitle{margin-top:14px}.actions{margin-top:20px}footer{position:static;margin-top:26px;padding-bottom:12px}}
+
+    /* Floating soundtrack player - same rules as site.css, same spot
+       (bottom-right, above where the back-to-top button sits on the
+       content pages) so the control looks identical everywhere. */
+    .soundtrack{position:fixed;right:18px;bottom:72px;z-index:80;display:flex;align-items:center;gap:8px}
+    .soundtrack[hidden]{display:none}
+    .soundtrack-btn{width:42px;height:42px;border-radius:999px;border:1px solid rgba(242,234,211,.22);background:rgba(54,71,49,.72);color:var(--ivory);font-size:1.15rem;line-height:1;cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:opacity .25s ease,transform .25s ease,background .25s ease}
+    .soundtrack-btn:hover{opacity:1;transform:translateY(-2px);background:rgba(54,71,49,.9)}
+    .soundtrack-btn[aria-pressed="true"]{background:var(--forest);border-color:rgba(242,234,211,.4)}
+    .soundtrack-label{max-width:190px;white-space:nowrap;overflow:hidden;background:rgba(38,51,34,.72);color:var(--ivory);border:1px solid rgba(242,234,211,.22);border-radius:999px;padding:9px 13px;font-size:.8rem;font-weight:650;cursor:pointer;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s ease,max-width .3s ease,padding .3s ease,border-width .3s ease}
+    .soundtrack-label.is-visible{opacity:.92;pointer-events:auto}
+    .soundtrack-label-text{display:inline-flex;white-space:nowrap;will-change:transform}
+    .soundtrack-label-text span + span{display:none}
+    .soundtrack-label.is-marquee .soundtrack-label-text{animation:soundtrack-marquee 10s linear infinite}
+    .soundtrack-label.is-marquee .soundtrack-label-text span{padding-right:2rem}
+    .soundtrack-label.is-marquee .soundtrack-label-text span + span{display:inline-block}
+    @keyframes soundtrack-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .soundtrack-toggle{width:26px;height:26px;flex:0 0 auto;border-radius:999px;border:1px solid rgba(242,234,211,.22);background:rgba(38,51,34,.72);color:var(--ivory);font-size:.95rem;line-height:1;cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .soundtrack-toggle.is-visible{opacity:.7;pointer-events:auto}
+    .soundtrack-toggle:hover{opacity:1}
+    .soundtrack.is-collapsed .soundtrack-label{max-width:0;padding-left:0;padding-right:0;border-width:0;opacity:0;pointer-events:none}
   </style>
 </head>
 <body>
@@ -77,6 +102,47 @@
       © <span id="year"></span> <a href="/" aria-label="Midori Beauty home">Midori Beauty</a>
     </footer>
   </main>
+  <div class="soundtrack" id="soundtrack" transition:name="soundtrack-player" transition:persist hidden>
+    <span
+      class="soundtrack-label"
+      id="soundtrackLabel"
+      role="button"
+      tabindex="0"
+      aria-label="Next track"><span
+        class="soundtrack-label-text"
+        id="soundtrackLabelText"><span>♪</span><span>♪</span></span
+      ></span
+    >
+    <button
+      class="soundtrack-toggle"
+      id="soundtrackToggle"
+      type="button"
+      aria-label="Collapse player">›</button
+    >
+    <button
+      class="soundtrack-btn"
+      id="soundtrackBtn"
+      type="button"
+      aria-pressed="false"
+      aria-label="Play music">♪</button
+    >
+    <audio id="soundtrackAudio" preload="metadata"></audio>
+  </div>
+  <script
+    define:vars={{
+      tracks: soundtrack,
+      ui: {
+        play: 'Play music',
+        pause: 'Pause music',
+        next: 'Next track',
+        collapse: 'Collapse player',
+        expand: 'Expand player',
+      },
+    }}
+  >
+    window.MidoriSoundtrack = { tracks, ui };
+  </script>
+  <script src="/assets/scripts/soundtrack.js" defer data-astro-rerun></script>
   <script>
     const YEAR = document.getElementById('year');
     if (YEAR) YEAR.textContent = new Date().getFullYear();
