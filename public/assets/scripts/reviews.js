@@ -1,8 +1,8 @@
 // Reviews slider - Midori Beauty
 // The reviews are server-rendered (Astro) from src/content/reviews.ts.
 // This script only enhances them: the two side arrows page through
-// three cards at a time, and disable at each end.
-// With JS off, all nine reviews are already visible and the track scrolls
+// three cards at a time and wrap around at each end, so the slider loops.
+// With JS off, all ten reviews are already visible and the track scrolls
 // natively (a swipe on a phone is enough); the arrows stay hidden.
 
 (() => {
@@ -26,27 +26,13 @@
     return Math.min(Math.max(Math.floor(index / pageSize) + 1, 1), pageCount);
   }
 
-  function setDisabled(page) {
-    if (prevBtn) prevBtn.disabled = page <= 1;
-    if (nextBtn) nextBtn.disabled = page >= pageCount;
-  }
-
   function goTo(newPage) {
-    const page = Math.min(Math.max(newPage, 1), pageCount);
+    // Wrap around: past the last page returns to the first, and before
+    // the first page returns to the last, so the slider loops forever.
+    const page = ((newPage - 1 + pageCount) % pageCount) + 1;
     const target = cards[(page - 1) * pageSize];
     if (target) track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: scrollBehavior });
-    setDisabled(page);
   }
-
-  let scrollTimer;
-  track.addEventListener(
-    'scroll',
-    () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => setDisabled(pageFromScroll()), 120);
-    },
-    { passive: true },
-  );
 
   if (prevBtn) {
     prevBtn.hidden = false;
@@ -56,6 +42,4 @@
     nextBtn.hidden = false;
     nextBtn.addEventListener('click', () => goTo(pageFromScroll() + 1));
   }
-
-  setDisabled(1);
 })();
