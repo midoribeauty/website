@@ -1,5 +1,7 @@
 ---
+import { ViewTransitions } from 'astro:transitions';
 import SeoHead from '../components/SeoHead.astro';
+import { soundtrack } from '../content/soundtrack';
 
 export interface Props {
   lang: 'fi' | 'en';
@@ -36,12 +38,43 @@ const {
     path={path}
     image={image}
   />
+  <ViewTransitions />
 </head>
 <body class={bodyClass} data-reveal-selector={revealSelector}>
   <slot />
   <button class="back-to-top" type="button" aria-label={lang === 'fi' ? 'Takaisin alkuun' : 'Back to top'}>↑</button>
-  <script src="/assets/scripts/site.js" defer></script>
-  {includeGalleryScript && <script src="/assets/scripts/gallery.js" defer></script>}
-  {includeReviewsScript && <script src="/assets/scripts/reviews.js" defer></script>}
+  <div class="soundtrack" id="soundtrack" transition:persist hidden>
+    <span
+      class="soundtrack-label"
+      id="soundtrackLabel"
+      role="button"
+      tabindex="0"
+      aria-label={lang === 'fi' ? 'Seuraava kappale' : 'Next track'}>♪</span
+    >
+    <button
+      class="soundtrack-btn"
+      id="soundtrackBtn"
+      type="button"
+      aria-pressed="false"
+      aria-label={lang === 'fi' ? 'Soita musiikkia' : 'Play music'}>♪</button
+    >
+    <audio id="soundtrackAudio" preload="metadata"></audio>
+  </div>
+  <script
+    define:vars={{
+      tracks: soundtrack,
+      ui: {
+        play: lang === 'fi' ? 'Soita musiikkia' : 'Play music',
+        pause: lang === 'fi' ? 'Keskeytä musiikki' : 'Pause music',
+        next: lang === 'fi' ? 'Seuraava kappale' : 'Next track',
+      },
+    }}
+  >
+    window.MidoriSoundtrack = { tracks, ui };
+  </script>
+  <script src="/assets/scripts/site.js" defer data-astro-rerun></script>
+  <script src="/assets/scripts/soundtrack.js" defer data-astro-rerun></script>
+  {includeGalleryScript && <script src="/assets/scripts/gallery.js" defer data-astro-rerun></script>}
+  {includeReviewsScript && <script src="/assets/scripts/reviews.js" defer data-astro-rerun></script>}
 </body>
 </html>
