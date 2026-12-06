@@ -1,6 +1,9 @@
 // Real client reviews - Midori Beauty
 // Source: the studio's Timma profile (https://timma.fi/yritys/midori-beauty/ratings),
-// read 2026-12-06: 17 reviews, average 5.0; 10 with a written comment, all 5 stars.
+// read 2026-12-06: 18 reviews, average 5.0; 10 with a written comment shown on the
+// profile page, all 5 stars. The emoji-only comment (Anna V, Hybrid lash refill,
+// quote "😊") was removed at the studio's request on 2026-12-06, so nine reviews
+// are published here.
 // Each review is stored in both languages: the EN page shows the English text,
 // the FI page the Finnish text. Where the client wrote in the other language, the
 // text is a faithful translation (emojis kept). Service names use the site's own
@@ -86,14 +89,6 @@ export const reviews: ReviewItem[] = [
 		quote: {
 			en: 'Beautiful brows',
 			fi: 'Kauniit kulmat',
-		},
-	},
-	{
-		name: 'Anna V',
-		service: { en: 'Hybrid lash refill', fi: 'Hybrid - ripsienpidennysten huolto' },
-		quote: {
-			en: '😊',
-			fi: '😊',
 		},
 	},
 ];
