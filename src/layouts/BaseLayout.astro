@@ -43,7 +43,7 @@ const {
 <body class={bodyClass} data-reveal-selector={revealSelector}>
   <slot />
   <button class="back-to-top" type="button" aria-label={lang === 'fi' ? 'Takaisin alkuun' : 'Back to top'}>↑</button>
-  <div class="soundtrack" id="soundtrack" transition:persist hidden>
+  <div class="soundtrack" id="soundtrack" transition:name="soundtrack-player" transition:persist hidden>
     <span
       class="soundtrack-label"
       id="soundtrackLabel"
