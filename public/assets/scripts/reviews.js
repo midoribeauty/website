@@ -4,13 +4,19 @@
 // three cards at a time and wrap around at each end, so the slider loops.
 // With JS off, all ten reviews are already visible and the track scrolls
 // natively (a swipe on a phone is enough); the arrows stay hidden.
+//
+// Runs on first load and after every client-side navigation (Astro View
+// Transitions fire `astro:page-load`); a dataset flag keeps a second run
+// on the same track from double-binding.
 
-(() => {
+function initReviews() {
   const track = document.getElementById('reviewTrack');
   const prevBtn = document.getElementById('reviewPrev');
   const nextBtn = document.getElementById('reviewNext');
 
   if (!track) return;
+  if (track.dataset.reviewsBound) return;
+  track.dataset.reviewsBound = 'true';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
@@ -42,4 +48,10 @@
     nextBtn.hidden = false;
     nextBtn.addEventListener('click', () => goTo(pageFromScroll() + 1));
   }
-})();
+}
+
+initReviews();
+if (!window.__midoriReviewsPageLoadBound) {
+  window.__midoriReviewsPageLoadBound = true;
+  document.addEventListener('astro:page-load', initReviews);
+}

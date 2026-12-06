@@ -2,8 +2,13 @@
 // The gallery is server-rendered (Astro) from src/content/gallery.ts.
 // This script only enhances it: lightbox, carousel scrolling, pagination.
 // With JS off, every photo is already visible and the carousel scrolls natively.
+//
+// Runs on first load and after every client-side navigation (Astro View
+// Transitions fire `astro:page-load`); a dataset flag keeps a second run
+// on the same track from double-binding, and the document-level keydown
+// handler is replaced (not stacked) on each fresh gallery visit.
 
-(() => {
+function initGallery() {
   const galleryTrack = document.getElementById('galleryTrack');
   const galleryThumbGrid = document.getElementById('galleryThumbGrid');
   const galleryPrevPage = document.getElementById('galleryPrevPage');
@@ -18,6 +23,8 @@
   const lightboxNext = document.querySelector('.lightbox-next');
 
   if (!galleryTrack || !galleryThumbGrid) return;
+  if (galleryTrack.dataset.galleryBound) return;
+  galleryTrack.dataset.galleryBound = 'true';
 
   const lang = document.documentElement.lang === 'fi' ? 'fi' : 'en';
   const fallbackText = {
@@ -85,11 +92,17 @@
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox || event.target.classList.contains('lightbox-close')) closeLightbox();
     });
-    document.addEventListener('keydown', (event) => {
+    // Replace (never stack) the document keydown handler, so repeated
+    // gallery visits leave exactly one listener behind.
+    if (window.__midoriGalleryKeyHandler) {
+      document.removeEventListener('keydown', window.__midoriGalleryKeyHandler);
+    }
+    window.__midoriGalleryKeyHandler = (event) => {
       if (event.key === 'Escape') closeLightbox();
       if (event.key === 'ArrowLeft') stepLightbox(-1);
       if (event.key === 'ArrowRight') stepLightbox(1);
-    });
+    };
+    document.addEventListener('keydown', window.__midoriGalleryKeyHandler);
   }
 
   if (lightboxPrev) lightboxPrev.addEventListener('click', () => stepLightbox(-1));
@@ -128,4 +141,10 @@
     if (button) button.hidden = false;
   });
   renderGalleryPage();
-})();
+}
+
+initGallery();
+if (!window.__midoriGalleryPageLoadBound) {
+  window.__midoriGalleryPageLoadBound = true;
+  document.addEventListener('astro:page-load', initGallery);
+}
