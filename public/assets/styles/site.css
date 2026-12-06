@@ -566,9 +566,12 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 .soundtrack-btn[aria-pressed="true"]{background:var(--forest);border-color:rgba(242,234,211,.4)}
 .soundtrack-label{max-width:190px;white-space:nowrap;overflow:hidden;background:rgba(38,51,34,.72);color:var(--ivory);border:1px solid rgba(242,234,211,.22);border-radius:999px;padding:9px 13px;font-size:.8rem;font-weight:650;cursor:pointer;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s ease,max-width .3s ease,padding .3s ease,border-width .3s ease}
 .soundtrack-label.is-visible{opacity:.92;pointer-events:auto}
-.soundtrack-label-text{display:inline-block;white-space:nowrap;will-change:transform}
-.soundtrack-label.is-marquee .soundtrack-label-text{animation:soundtrack-marquee 9s ease-in-out infinite alternate}
-@keyframes soundtrack-marquee{0%,22%{transform:translateX(0)}78%,100%{transform:translateX(var(--marquee-distance,0px))}}
+.soundtrack-label-text{display:inline-flex;white-space:nowrap;will-change:transform}
+.soundtrack-label-text span + span{display:none}
+.soundtrack-label.is-marquee .soundtrack-label-text{animation:soundtrack-marquee 10s linear infinite}
+.soundtrack-label.is-marquee .soundtrack-label-text span{padding-right:2rem}
+.soundtrack-label.is-marquee .soundtrack-label-text span + span{display:inline-block}
+@keyframes soundtrack-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .soundtrack-toggle{width:26px;height:26px;flex:0 0 auto;border-radius:999px;border:1px solid rgba(242,234,211,.22);background:rgba(38,51,34,.72);color:var(--ivory);font-size:.95rem;line-height:1;cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .soundtrack-toggle.is-visible{opacity:.7;pointer-events:auto}
 .soundtrack-toggle:hover{opacity:1}

@@ -3,16 +3,16 @@
 // Seven tracks, played in random order: the list is shuffled, played
 // through once, then shuffled again, so no track repeats until all
 // seven have played. Tap the note to play/pause; tap the track title
-// to skip to the next track. The title scrolls as a gentle marquee
-// when it is too long for the pill, so the whole title can be read,
-// and the pill can be collapsed to just the note button (the small
-// chevron beside it expands it again). The player survives client-side
-// navigations (Astro View Transitions + transition:persist), so music
-// keeps playing until the visitor pauses it or plays the intro video.
-// On browsers without View Transitions support, the track + position
-// are restored from sessionStorage after a full reload. If no track
-// can be loaded, the control stays hidden instead of showing a dead
-// button.
+// to skip to the next track. A title too long for the pill scrolls in
+// one direction as a seamless loop, so the whole title can be read,
+// and the pill collapses on its own a while after the music starts
+// (the small chevron beside it expands it again; expanding restarts
+// the timer). The player survives client-side navigations (Astro View
+// Transitions + transition:persist), so music keeps playing until the
+// visitor pauses it or plays the intro video. On browsers without View
+// Transitions support, the track + position are restored from
+// sessionStorage after a full reload. If no track can be loaded, the
+// control stays hidden instead of showing a dead button.
 
 (() => {
   if (window.__midoriSoundtrackInit) return;
@@ -30,6 +30,12 @@
   if (!box || !btn || !label || !labelText || !toggle || !audio || !tracks.length) return;
 
   const STORE_KEY = 'midori-soundtrack-v1';
+  // How long the title pill stays open after the music starts (or a
+  // new track starts) before it folds away on its own.
+  const AUTO_COLLAPSE_MS = 10000;
+  // How fast the title loop scrolls, in pixels per second.
+  const MARQUEE_SPEED_PX_PER_SEC = 40;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function shuffleOrder() {
     const order = tracks.map((_, i) => i);
@@ -46,6 +52,7 @@
   let failed = 0;
   let wantPlaying = false;
   let collapsed = false;
+  let collapseTimer = null;
   let restore = null;
   try {
     restore = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
@@ -78,15 +85,33 @@
     }
   }
 
+  function armAutoCollapse() {
+    disarmAutoCollapse();
+    if (!ready || audio.paused || collapsed) return;
+    collapseTimer = setTimeout(() => setCollapsed(true), AUTO_COLLAPSE_MS);
+  }
+
+  function disarmAutoCollapse() {
+    if (collapseTimer !== null) {
+      clearTimeout(collapseTimer);
+      collapseTimer = null;
+    }
+  }
+
   function updateMarquee() {
     label.classList.remove('is-marquee');
-    if (!ready || box.hidden || collapsed || audio.paused) return;
-    // The label's side padding is 13px each side; the text may use the rest.
-    const available = label.clientWidth - 26;
-    const overflow = labelText.scrollWidth - available;
+    if (!ready || box.hidden || collapsed || audio.paused || reduceMotion) return;
+    // The label holds two identical copies of the title; the loop
+    // scrolls exactly one copy width, so the seam never shows. Only
+    // scroll when a single copy is wider than the pill.
+    const copy = labelText.children[0];
+    if (!copy) return;
+    const available = label.clientWidth - 26; // the label's side padding
+    const overflow = copy.offsetWidth - available;
     if (overflow > 4) {
-      label.style.setProperty('--marquee-distance', -(overflow + 4) + 'px');
-      labelText.style.animationDuration = (3 + (overflow + 4) / 45).toFixed(2) + 's';
+      // One loop pass covers one copy plus its trailing gap (2rem).
+      const loopWidth = copy.offsetWidth + 32;
+      labelText.style.animationDuration = (loopWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2) + 's';
       label.classList.add('is-marquee');
     }
   }
@@ -94,10 +119,14 @@
   function updateLabel() {
     const track = currentTrack();
     const title = (track && track.title) || '';
-    labelText.textContent = '♪ ' + title;
+    const text = '♪ ' + title;
+    Array.from(labelText.children).forEach((copy) => {
+      copy.textContent = text;
+    });
     label.setAttribute('aria-label', (ui.next || 'Next track') + ': ' + title);
     label.title = ui.next || 'Next track';
     updateMarquee();
+    armAutoCollapse();
   }
 
   function setPlayingUI(playing) {
@@ -106,6 +135,8 @@
     label.classList.toggle('is-visible', playing);
     toggle.classList.toggle('is-visible', playing);
     updateMarquee();
+    if (playing) armAutoCollapse();
+    else disarmAutoCollapse();
   }
 
   function setCollapsed(value) {
@@ -116,8 +147,13 @@
       'aria-label',
       collapsed ? ui.expand || 'Expand player' : ui.collapse || 'Collapse player',
     );
-    if (collapsed) label.classList.remove('is-marquee');
-    else updateMarquee();
+    if (collapsed) {
+      disarmAutoCollapse();
+      label.classList.remove('is-marquee');
+    } else {
+      updateMarquee();
+      armAutoCollapse();
+    }
     saveState(!audio.paused);
   }
 
@@ -166,6 +202,7 @@
         restore = null;
       }
       updateMarquee();
+      armAutoCollapse();
     }
   });
 
