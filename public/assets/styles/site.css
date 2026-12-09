@@ -102,7 +102,13 @@ img{display:block;max-width:100%;height:auto}
 	border-bottom:0;
 	backdrop-filter:none;
 	pointer-events:none;
+	transition:transform .25s ease,opacity .25s ease;
 }
+/* Hide on scroll down, show on scroll up (site.js toggles .is-hidden).
+   The extra 28px clears the pill's 14px top offset and its shadow. */
+.nav.is-hidden{transform:translateY(calc(-100% - 28px));opacity:0}
+.nav.is-hidden .nav-inner{pointer-events:none}
+.nav.is-hidden:focus-within{transform:none;opacity:1}
 .nav-inner{
 	min-height:64px;
 	display:flex;
@@ -545,6 +551,7 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 .reveal-delay-3{transition-delay:.24s}
 @media (prefers-reduced-motion: reduce){
 	html{scroll-behavior:auto}
+	.nav{transition:none}
 	.soundtrack-label,.soundtrack-toggle{transition:none}
 	.soundtrack-label.is-marquee .soundtrack-label-text{animation:none}
 	.soundtrack-label{max-width:none}
