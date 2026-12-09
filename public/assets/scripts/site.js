@@ -76,6 +76,36 @@ function initSite() {
     });
   }
 
+  // Hide-on-scroll header: scrolling down past 120px slides the nav
+  // away (and closes the mobile panel); any scroll up, or returning
+  // near the top, brings it back. Bound once for the session; the
+  // current header is looked up on every event, so it survives
+  // client-side navigations. lastY resets on every page load so the
+  // first scroll after a navigation compares against the landing
+  // position, not the previous page's.
+  window.__midoriNavLastY = window.scrollY;
+  if (!window.__midoriNavScrollBound) {
+    window.__midoriNavScrollBound = true;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const nav = document.querySelector('.nav');
+        const y = window.scrollY;
+        const lastY = window.__midoriNavLastY;
+        if (nav) {
+          if (y <= 120 || y < lastY) {
+            nav.classList.remove('is-hidden');
+          } else if (y > lastY) {
+            nav.classList.add('is-hidden');
+            closeMenu();
+          }
+        }
+        window.__midoriNavLastY = y;
+      },
+      { passive: true },
+    );
+  }
+
   const revealSelector = document.body?.dataset?.revealSelector;
   if (!revealSelector) return;
 
