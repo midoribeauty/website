@@ -5,7 +5,10 @@
 // quote "😊") was removed at the studio's request on 2026-12-06. The short Tarja K
 // comment (Wet look refill, Timma "kaksi päivää sitten", about 04/12) was added the
 // same day at position 4, after Müjde B, also at the studio's request, so the same
-// client does not appear twice in a row; ten reviews are published here.
+// client does not appear twice in a row. Maria B's comment (Gel polish refill,
+// Christmas nails) was added at the head of the slider on 2026-12-12 at the studio's
+// request, when Timma showed 20 reviews, average 5.0, 12 with a written comment,
+// all 5 stars; eleven reviews are published here.
 // Each review is stored in both languages: the EN page shows the English text,
 // the FI page the Finnish text. Where the client wrote in the other language, the
 // text is a faithful translation (emojis kept). Service names use the site's own
@@ -22,6 +25,14 @@ export interface ReviewItem {
 }
 
 export const reviews: ReviewItem[] = [
+	{
+		name: 'Maria B',
+		service: { en: 'Gel polish refill', fi: 'Geelilakkauksen huolto' },
+		quote: {
+			en: "I got a beautiful set of Christmas nails—I'm so happy with them! The atmosphere is cozy, and Maria is such a sweet, talented nail artist. I'll definitely come back! ❤️",
+			fi: 'Sain kauniit joulukynnet – olen niin tyytyväinen niihin! Tunnelma on kodikas, ja Maria on niin ihana ja taitava kynsitaiteilija. Tulen ehdottomasti uudelleen! ❤️',
+		},
+	},
 	{
 		name: 'Sanna R',
 		service: { en: 'Mega volume 8D eyelash extensions', fi: 'Mega volume 8D -ripsienpidennys' },
