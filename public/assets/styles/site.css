@@ -656,9 +656,10 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 	.gallery-nav.prev{left:2px}
 	.gallery-nav.next{right:2px}
 	.booking-landing{padding:48px 0 64px}
-	body.about-page .page-header.about-hero{padding:118px 0 0;min-height:640px;align-items:flex-end}
+	body.about-page .page-header.about-hero{padding:118px 0 0;min-height:620px;align-items:flex-end}
+	body.about-page .page-header.about-hero .container{margin-top:auto;margin-bottom:0}
 	body.about-page .page-header.about-hero::before{background-position:26% 6%}
-	body.about-page .page-header.about-hero::after{background:linear-gradient(180deg,rgba(251,248,240,0) 36%,rgba(251,248,240,.88) 66%,var(--cream) 92%)}
+	body.about-page .page-header.about-hero::after{background:linear-gradient(180deg,rgba(251,248,240,0) 40%,rgba(251,248,240,.88) 72%,var(--cream) 96%)}
 	.about-hero-text{width:auto;margin:0;padding-bottom:46px}
 	.booking-hero-card,.booking-final{display:block;padding:30px 28px;border-radius:24px}
 	.booking-actions{justify-items:stretch;margin-top:24px}
