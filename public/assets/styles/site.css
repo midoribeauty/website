@@ -342,9 +342,19 @@ body.booking-page .page-header::before{background-image:var(--booking-hero-img)}
 .page-header .section-title{color:var(--ivory)}
 .page-header .lead{color:rgba(242,234,211,.82);max-width:46rem}
 
+/* About hero card: Maria photo with title in the negative space */
+body.about-page .page-header.about-hero{background:var(--cream);color:var(--ink);padding:128px 0 8px}
+body.about-page .page-header.about-hero::before,body.about-page .page-header.about-hero::after{display:none}
+.about-hero-card{position:relative;overflow:hidden;border-radius:34px;box-shadow:var(--shadow);min-height:400px;display:flex;align-items:center;background:#dfe2d0}
+.about-hero-photo{position:absolute;inset:0;background:var(--about-hero-img) 16% 10%/cover no-repeat}
+.about-hero-text{position:relative;margin-left:auto;width:min(52%,560px);padding:52px 56px 52px 24px}
+body.about-page .about-hero-text .label{color:var(--olive)}
+body.about-page .about-hero-text .section-title{color:var(--forest)}
+body.about-page .about-hero-text .lead{color:#4c5747}
+
 /* Founder photo (About) */
 .founder-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:var(--room-img) center/cover no-repeat;margin-bottom:26px}
-body.about-page .founder-photo{background-image:var(--about-founder-img)}
+body.about-page .founder-photo{background-image:var(--about-founder-img);background-position:center 26%}
 
 /* Values grid (About) */
 .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
@@ -365,7 +375,7 @@ body.about-page .about-gallery-item.care{background-image:var(--about-detail-03)
 /* Intro card photo variant (About location card) */
 .intro-card.has-photo{background:linear-gradient(180deg,rgba(38,51,34,.4),rgba(38,51,34,.88)),var(--review-img) center/cover no-repeat}
 body.about-page .intro-card.has-photo{background-image:linear-gradient(180deg,rgba(38,51,34,.38),rgba(38,51,34,.88)),var(--about-location-img)}
-body.about-page .why-art{background-image:linear-gradient(180deg,rgba(54,71,49,.08),rgba(54,71,49,.28)),var(--about-experience-img)}
+body.about-page .why-art{background-image:linear-gradient(180deg,rgba(54,71,49,.08),rgba(54,71,49,.28)),var(--about-experience-img);background-position:center 16%}
 body.contact-page .why-art{background-image:linear-gradient(180deg,rgba(54,71,49,.08),rgba(54,71,49,.28)),var(--contact-visit-img)}
 
 /* Service detail blocks (Services page) */
@@ -615,6 +625,9 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 	.cta-box .actions{margin-top:24px}
 	.footer-expanded{grid-template-columns:1fr 1fr}
 	.footer-brand{grid-column:span 2}
+	body.about-page .page-header.about-hero{padding:116px 0 8px}
+	.about-hero-card{min-height:360px}
+	.about-hero-text{width:56%;padding:40px 40px 40px 16px}
 }
 @media(max-width:560px){
 	.container{width:min(var(--max),calc(100% - 32px))}
@@ -645,6 +658,10 @@ footer{background:var(--deep);color:rgba(242,234,211,.75);padding:54px 0}
 	.gallery-nav.prev{left:2px}
 	.gallery-nav.next{right:2px}
 	.booking-landing{padding:48px 0 64px}
+	body.about-page .page-header.about-hero{padding:104px 0 4px}
+	.about-hero-card{display:block;min-height:0;border-radius:26px}
+	.about-hero-photo{position:relative;height:300px;background-position:24% 16%}
+	.about-hero-text{width:auto;margin:0;padding:28px 26px 34px;background:linear-gradient(180deg,#e9ecdb,var(--cream2))}
 	.booking-hero-card,.booking-final{display:block;padding:30px 28px;border-radius:24px}
 	.booking-actions{justify-items:stretch;margin-top:24px}
 	.booking-actions .btn,.booking-final .btn{width:100%}
