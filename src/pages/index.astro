@@ -1,6 +1,7 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
 import { soundtrack } from '../content/soundtrack';
+import ChristmasSprig from '../components/ChristmasSprig.astro';
 
 // Launch gateway root route for production main.
 ---
@@ -79,16 +80,20 @@ import { soundtrack } from '../content/soundtrack';
     .soundtrack-toggle:hover{opacity:1}
     .soundtrack.is-collapsed .soundtrack-label{max-width:0;padding-left:0;padding-right:0;border-width:0;opacity:0;pointer-events:none}
   </style>
+  <link rel="stylesheet" href="/assets/styles/christmas.css" />
 </head>
 <body>
   <main class="page" aria-label="Choose language">
+    <div class="xmas-bokeh" aria-hidden="true"></div>
+    <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
     <div class="orb" aria-hidden="true"></div>
     <div class="leaf" aria-hidden="true"></div>
     <section class="wrap">
-      <img class="icon" src="/assets/icon-transparent.png" alt="Midori Beauty icon" />
+      <span class="xmas-icon-wrap"><img class="icon" src="/assets/icon-transparent.png" alt="Midori Beauty icon" /><ChristmasSprig /></span>
       <div class="location">Tikkurila · Vantaa</div>
       <h1>Midori Beauty</h1>
       <p class="subtitle">Lashes, Nails &amp; Foot Care<em>A Private Home Studio</em></p>
+      <p class="xmas-greeting xmas-greeting--gateway"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Hyvää joulua · Merry Christmas</p>
       <div class="actions" aria-label="Language options">
         <a class="btn primary" href="/fi/" data-lang="fi">Suomi</a>
         <a class="btn secondary" href="/en/" data-lang="en">English</a>
@@ -143,6 +148,7 @@ import { soundtrack } from '../content/soundtrack';
     window.MidoriSoundtrack = { tracks, ui };
   </script>
   <script src="/assets/scripts/soundtrack.js" defer data-astro-rerun></script>
+  <script src="/assets/scripts/christmas.js" defer data-astro-rerun></script>
   <script>
     const YEAR = document.getElementById('year');
     if (YEAR) YEAR.textContent = new Date().getFullYear();

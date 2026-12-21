@@ -1,0 +1,104 @@
+/* Christmas decoration layer - Midori Beauty (added 21.12.2026).
+   Temporary seasonal layer: gentle snow, warm golden bokeh, a pine
+   sprig on the nav pill and a greeting. To remove after the holidays,
+   delete this file, christmas.js, ChristmasSprig.astro and the
+   xmas-* markup (search the repo for "xmas"). Nothing here changes
+   layout; every layer is pointer-events:none. */
+
+.xmas-bokeh{
+	position:fixed;
+	inset:0;
+	z-index:39;
+	pointer-events:none;
+	background:
+		radial-gradient(circle at 12% 22%, rgba(217,164,65,.16), transparent 9%),
+		radial-gradient(circle at 84% 14%, rgba(217,164,65,.13), transparent 8%),
+		radial-gradient(circle at 68% 38%, rgba(217,164,65,.10), transparent 7%),
+		radial-gradient(circle at 26% 62%, rgba(217,164,65,.11), transparent 8%),
+		radial-gradient(circle at 92% 66%, rgba(217,164,65,.14), transparent 9%),
+		radial-gradient(circle at 46% 86%, rgba(217,164,65,.10), transparent 8%),
+		radial-gradient(circle at 6% 88%, rgba(217,164,65,.12), transparent 7%);
+	animation:xmas-twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes xmas-twinkle{from{opacity:.55}to{opacity:.95}}
+
+.xmas-snow{
+	position:fixed;
+	inset:0;
+	z-index:40;
+	pointer-events:none;
+}
+
+/* Pine sprig on the nav pill's top-left rim, clear of the logo. */
+.nav-inner{position:relative}
+.nav-inner .xmas-sprig{
+	position:absolute;
+	left:-26px;
+	top:-30px;
+	width:104px;
+	height:auto;
+	pointer-events:none;
+	transform:rotate(-6deg);
+	filter:drop-shadow(0 4px 8px rgba(38,51,34,.25));
+}
+@media (max-width:680px){
+	.nav-inner .xmas-sprig{left:-18px;top:-24px;width:84px}
+}
+
+/* Sprig on the gateway icon. */
+.xmas-icon-wrap{position:relative;display:inline-block}
+.xmas-icon-wrap .xmas-sprig{
+	position:absolute;
+	right:-44px;
+	top:-16px;
+	width:104px;
+	height:auto;
+	pointer-events:none;
+	transform:rotate(8deg);
+	filter:drop-shadow(0 4px 8px rgba(20,28,18,.35));
+}
+@media (max-width:520px){
+	.xmas-icon-wrap .xmas-sprig{right:-30px;top:-12px;width:82px}
+}
+
+/* Greeting line (hero / gateway / footer). */
+.xmas-greeting{
+	display:flex;
+	align-items:center;
+	gap:10px;
+	margin:26px 0 0;
+	font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+	font-style:italic;
+	font-size:1.28rem;
+	color:#eed6a0;
+}
+.xmas-greeting svg{flex:0 0 auto}
+.xmas-greeting--center{justify-content:center}
+.xmas-greeting--footer{justify-content:center;margin:0 0 18px;font-size:1.18rem}
+.xmas-greeting--gateway{justify-content:center;margin-top:22px}
+
+/* Greeting pill under inner-page headers. */
+.xmas-greeting-pill{
+	display:inline-flex;
+	align-items:center;
+	gap:10px;
+	margin:24px 0 0;
+	padding:9px 20px 9px 16px;
+	border-radius:999px;
+	border:1px solid rgba(238,214,160,.55);
+	background:rgba(38,51,34,.45);
+	backdrop-filter:blur(6px);
+	-webkit-backdrop-filter:blur(6px);
+	font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+	font-style:italic;
+	font-size:1.14rem;
+	color:#eed6a0;
+}
+.xmas-greeting-pill svg{flex:0 0 auto}
+
+/* About hero sits on a light sage photo, so the greeting goes deeper gold. */
+.about-hero .xmas-greeting{color:#967434}
+
+@media (prefers-reduced-motion: reduce){
+	.xmas-bokeh{animation:none;opacity:.6}
+}

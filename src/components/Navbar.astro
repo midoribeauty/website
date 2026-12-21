@@ -20,6 +20,7 @@
 //   the booking CTA for booking pages - matching the original behavior.
 
 import { navLabels, navPages, pagePath, type Lang, type NavPageKey } from '../content/navigation';
+import ChristmasSprig from './ChristmasSprig.astro';
 
 interface Props {
 	lang: Lang;
@@ -33,6 +34,7 @@ const t = navLabels[lang];
 
 <header class="nav" id="top">
 	<div class="container nav-inner">
+		<ChristmasSprig />
 		<a class="brand" href={pagePath(lang, 'home')} aria-label="Midori Beauty home">
 			<img class="brand-mark" src="/assets/icon-circe.png" alt="Midori Beauty icon" />
 			<span class="brand-name"><strong>Midori</strong><span>Beauty</span></span>
