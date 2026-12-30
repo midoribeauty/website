@@ -8,7 +8,9 @@
 // client does not appear twice in a row. Maria B's comment (Gel polish refill,
 // Christmas nails) was added at the head of the slider on 2026-12-12 at the studio's
 // request, when Timma showed 20 reviews, average 5.0, 12 with a written comment,
-// all 5 stars; eleven reviews are published here.
+// all 5 stars; eleven reviews are published here. Maria B's wording was
+// updated on 2026-12-30 to match Timma again after the client edited her
+// review there (Timma then showed 21 reviews, average 5, 12 with a comment).
 // Each review is stored in both languages: the EN page shows the English text,
 // the FI page the Finnish text. Where the client wrote in the other language, the
 // text is a faithful translation (emojis kept). Service names use the site's own
@@ -29,8 +31,8 @@ export const reviews: ReviewItem[] = [
 		name: 'Maria B',
 		service: { en: 'Gel polish refill', fi: 'Geelilakkauksen huolto' },
 		quote: {
-			en: "I got a beautiful set of Christmas nails—I'm so happy with them! The atmosphere is cozy, and Maria is such a sweet, talented nail artist. I'll definitely come back! ❤️",
-			fi: 'Sain kauniit joulukynnet – olen niin tyytyväinen niihin! Tunnelma on kodikas, ja Maria on niin ihana ja taitava kynsitaiteilija. Tulen ehdottomasti uudelleen! ❤️',
+			en: "I got a beautiful set of Christmas nails—I’m so happy with them! The atmosphere is cozy, and Maria is lovely! I will definitely be back! ❤️",
+			fi: 'Sain kauniit joulukynnet – olen niin tyytyväinen niihin! Tunnelma on kodikas, ja Maria on ihana! Tulen ehdottomasti uudelleen! ❤️',
 		},
 	},
 	{
